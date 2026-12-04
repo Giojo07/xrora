@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XRORA</title>
 <meta name="description" content="XRORA - sviluppo software e web.">
+<meta name="theme-color" content="#03060b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,91 +14,247 @@
 body { margin: 0; background: #03060b; color: #eef3f0; font-family: Inter, sans-serif; }
 a { color: inherit; text-decoration: none; }
 
-.hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden;
-  background: linear-gradient(#050816 0%, #0a1d2c 55%, #0d2a33 64%, #03060b 64%); }
+.hero { position: relative; height: 100vh; min-height: 660px; overflow: hidden;
+  background: linear-gradient(#04060f 0%, #08182a 50%, #0c2732 66%, #03060b 66%); }
 
-.aurora { position: absolute; left: -10%; right: -10%; top: 8%; height: 50%; filter: blur(45px); opacity: .8;
-  animation: move 18s ease-in-out infinite alternate; }
-.aurora span { position: absolute; border-radius: 50%; }
-.aurora .a1 { left: 10%; top: 30%; width: 45%; height: 45%; background: #3ee6a8; }
-.aurora .a2 { left: 45%; top: 15%; width: 35%; height: 40%; background: #38bde0; opacity: .7; }
-.aurora .a3 { left: 65%; top: 5%; width: 30%; height: 35%; background: #8b6cf0; opacity: .6; }
-@keyframes move { to { transform: translateX(4%) scaleY(1.1); } }
+/* aurora */
+.aurora { position: absolute; left: -10%; right: -10%; top: 4%; height: 58%;
+  animation: move 20s ease-in-out infinite alternate; }
+.aurora .glow { position: absolute; inset: 0; filter: blur(50px); opacity: .85; }
+.aurora .glow span { position: absolute; border-radius: 50%; }
+.g1 { left: 8%; top: 40%; width: 45%; height: 40%; background: #34e3a2; }
+.g2 { left: 40%; top: 25%; width: 35%; height: 40%; background: #33b8dc; opacity: .75; }
+.g3 { left: 62%; top: 8%; width: 32%; height: 38%; background: #8a6cf0; opacity: .6; }
+.aurora .rays { position: absolute; inset: 0; opacity: .35;
+  background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(200, 255, 235, .5) 14px 16px, transparent 16px 26px);
+  -webkit-mask-image: radial-gradient(50% 45% at 45% 55%, #000, transparent);
+  mask-image: radial-gradient(50% 45% at 45% 55%, #000, transparent); filter: blur(3px); }
+@keyframes move { to { transform: translateX(4%) scaleY(1.08); } }
 
-.stars { position: absolute; inset: 0 0 40% 0; opacity: .6;
+/* stelle */
+.stars { position: absolute; inset: 0 0 40% 0;
   background-image: radial-gradient(1px 1px at 40px 60px, #fff, transparent), radial-gradient(1px 1px at 180px 140px, #fff, transparent),
-    radial-gradient(1px 1px at 300px 40px, #fff, transparent), radial-gradient(1px 1px at 420px 190px, #fff, transparent);
-  background-size: 460px 230px; }
+    radial-gradient(1.5px 1.5px at 300px 40px, #fff, transparent), radial-gradient(1px 1px at 420px 190px, #dff, transparent),
+    radial-gradient(1px 1px at 90px 210px, #fff, transparent);
+  background-size: 460px 230px; animation: twinkle 5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .35; } to { opacity: .8; } }
 
-.word { position: absolute; left: 0; right: 0; bottom: calc(36% + 70px); text-align: center;
-  font-family: Unbounded, sans-serif; font-weight: 800; font-size: 19vw; line-height: .8; letter-spacing: -.04em;
-  background: linear-gradient(#e8fff6, rgba(100, 255, 190, .25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* scritta e montagne */
+.word { position: absolute; left: 0; right: 0; bottom: calc(34% + 90px); text-align: center;
+  font-family: Unbounded, sans-serif; font-weight: 800; font-size: 18vw; line-height: .8; letter-spacing: -.04em;
+  background: linear-gradient(#f0fffa 10%, rgba(100, 255, 190, .2) 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 30px rgba(100, 255, 190, .3)); }
 
-.mountains { position: absolute; left: 0; width: 100%; bottom: 36%; }
-.m1 { height: 200px; }
-.m2 { height: 120px; }
+.mountains { position: absolute; left: 0; width: 100%; bottom: 34%; }
+.m1 { height: 230px; }
+.m2 { height: 150px; }
+.m3 { height: 80px; }
+.horizon { position: absolute; left: 0; right: 0; top: 66%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 255, 200, .5), transparent); }
+.ground { position: absolute; left: 0; right: 0; top: 66%; bottom: 0;
+  background: radial-gradient(60% 50% at 40% 0%, rgba(60, 220, 160, .1), transparent 70%); }
 
+/* navbar */
 nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  max-width: 1200px; margin: 0 auto; padding: 24px; }
-.logo { font-family: Unbounded, sans-serif; font-weight: 800; letter-spacing: .08em; }
-.links { display: flex; gap: 28px; font-size: 15px; color: #cfdcd6; }
-.links a:hover { color: #fff; }
-.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; }
-.btn-white { background: #fff; color: #06131a; }
-.btn-line { border: 1px solid rgba(255, 255, 255, .3); }
+  max-width: 1240px; margin: 0 auto; padding: 22px 24px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: Unbounded, sans-serif; font-weight: 800; letter-spacing: .08em; }
+.links { display: flex; gap: 4px; padding: 5px; border-radius: 999px; font-size: 14px; color: #cfdcd6;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); backdrop-filter: blur(10px); }
+.links a { padding: 8px 16px; border-radius: 999px; transition: background .2s, color .2s; }
+.links a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
 
-.text { position: absolute; z-index: 2; left: 0; right: 0; top: 64%; bottom: 0;
-  display: flex; align-items: center; }
-.text-in { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+.btn { display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.btn-white { background: #fff; color: #06131a; }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(100, 255, 190, .3); }
+.btn-line { border: 1px solid rgba(255, 255, 255, .3); }
+.btn-line:hover { border-color: #64ffbf; }
+
+/* testo */
+.text { position: absolute; z-index: 2; left: 0; right: 0; top: 66%; bottom: 0; display: flex; align-items: center; }
+.text-in { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-h1 { margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(28px, 3.6vw, 50px); line-height: 1.1; }
-h1 span { color: #64ffbf; }
+h1 { margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.02em; }
+h1 span { background: linear-gradient(90deg, #64ffbf, #4de1ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
-@media (max-width: 760px) {
-  .links, nav .btn { display: none; }
-  .word { font-size: 22vw; bottom: calc(36% + 85px); }
-  .m1 { height: 120px; } .m2 { height: 70px; }
+
+/* sezioni */
+html { scroll-behavior: smooth; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+section.block { padding: 120px 0; border-top: 1px solid rgba(255, 255, 255, .07); scroll-margin-top: 20px; }
+.label { font-size: 13px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: #64ffbf; }
+h2 { margin: 16px 0 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -.02em; }
+.intro { margin: 18px 0 0; max-width: 620px; font-size: 17px; line-height: 1.7; color: #a9bbb4; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.two p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; color: #a9bbb4; }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 50px; }
+.card { padding: 28px 24px; border-radius: 20px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .09); transition: border-color .25s, transform .25s; }
+.card:hover { border-color: rgba(100, 255, 190, .4); transform: translateY(-4px); }
+.icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(100, 255, 190, .08); }
+.card h3 { margin: 40px 0 0; font-size: 19px; font-weight: 600; }
+.card p { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #a9bbb4; }
+
+.works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+.work { display: block; border-radius: 20px; overflow: hidden; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .09); transition: border-color .25s; }
+.work:hover { border-color: rgba(255, 255, 255, .25); }
+.thumb { aspect-ratio: 16 / 10; background: linear-gradient(135deg, #0f3a3a, #12304a 60%, #2a2150); }
+.work:nth-child(2) .thumb { background: linear-gradient(135deg, #102c45, #1a3a3a 60%, #0f4a3a); }
+.work:nth-child(3) .thumb { background: linear-gradient(135deg, #2a2150, #12304a 60%, #0f3a3a); }
+.work-body { padding: 20px 22px 24px; }
+.work-body h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.work-body p { margin: 8px 0 0; font-size: 15px; color: #a9bbb4; }
+
+.contact { margin: 0 auto; padding: 64px 56px; border-radius: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px;
+  background: linear-gradient(120deg, rgba(100, 255, 190, .12), rgba(77, 225, 255, .06) 50%, rgba(140, 110, 240, .12)); border: 1px solid rgba(255, 255, 255, .12); }
+.contact p { margin: 14px 0 0; color: #bccdc6; font-size: 17px; }
+
+footer { border-top: 1px solid rgba(255, 255, 255, .07); padding: 40px 0; font-size: 14px; color: #7f948b; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
+.foot div { display: flex; gap: 24px; }
+.foot a:hover { color: #fff; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .works { grid-template-columns: 1fr; }
+  .two { grid-template-columns: 1fr; gap: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
+@media (max-width: 560px) {
+  section.block { padding: 80px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .contact { padding: 40px 26px; }
+}
+
+@media (max-width: 800px) {
+  .links, nav .btn { display: none; }
+  .hero { background: linear-gradient(#04060f 0%, #08182a 45%, #0c2732 58%, #03060b 58%); }
+  .mountains { bottom: 42%; }
+  .horizon, .ground, .text { top: 58%; }
+  .word { font-size: 21vw; bottom: calc(42% + 70px); }
+  .m1 { height: 130px; } .m2 { height: 85px; } .m3 { height: 45px; }
+}
+@media (prefers-reduced-motion: reduce) { .aurora, .stars { animation: none; } }
 </style>
 </head>
 <body>
 
 <section class="hero">
   <div class="stars"></div>
-  <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+  <div class="aurora">
+    <div class="glow"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+    <div class="rays"></div>
+  </div>
 
   <div class="word" aria-hidden="true">XRORA</div>
 
-  <svg class="mountains m1" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 200 L0 120 L90 80 L170 110 L260 40 L340 95 L420 70 L520 130 L610 50 L700 100 L790 20 L880 90 L960 60 L1060 120 L1150 45 L1240 100 L1330 70 L1440 110 L1440 200 Z" fill="#0d2431"></path>
+  <svg class="mountains m1" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4252"></stop><stop offset="1" stop-color="#0a1c27"></stop></linearGradient>
+      <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#64ffbf"></stop><stop offset=".6" stop-color="#4de1ff"></stop><stop offset="1" stop-color="#a98bff"></stop></linearGradient>
+    </defs>
+    <path d="M0 230 L0 130 L60 110 L95 120 L150 70 L190 95 L240 40 L285 80 L330 65 L380 115 L430 90 L480 120 L540 60 L575 75 L620 20 L670 70 L720 55 L770 100 L830 80 L880 110 L940 45 L985 70 L1030 30 L1080 85 L1130 70 L1180 105 L1240 60 L1290 90 L1340 75 L1400 110 L1440 95 L1440 230 Z" fill="url(#f1)"></path>
+    <path d="M0 130 L60 110 L95 120 L150 70 L190 95 L240 40 L285 80 L330 65 L380 115 L430 90 L480 120 L540 60 L575 75 L620 20 L670 70 L720 55 L770 100 L830 80 L880 110 L940 45 L985 70 L1030 30 L1080 85 L1130 70 L1180 105 L1240 60 L1290 90 L1340 75 L1400 110 L1440 95" fill="none" stroke="url(#edge)" stroke-width="1.5" opacity=".7" vector-effect="non-scaling-stroke"></path>
   </svg>
-  <svg class="mountains m2" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 120 L0 70 L120 40 L230 75 L360 30 L480 80 L600 45 L730 85 L850 35 L980 75 L1100 40 L1230 80 L1340 50 L1440 70 L1440 120 Z" fill="#06121b"></path>
+  <svg class="mountains m2" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 L0 80 L110 50 L200 85 L320 35 L430 80 L540 55 L660 95 L780 40 L900 85 L1010 50 L1130 90 L1250 45 L1360 75 L1440 60 L1440 150 Z" fill="#0b1f2a"></path>
   </svg>
+  <svg class="mountains m3" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80 L0 50 L150 30 L300 55 L470 25 L640 55 L800 30 L980 58 L1150 28 L1320 52 L1440 40 L1440 80 Z" fill="#050d14"></path>
+  </svg>
+  <div class="ground"></div>
+  <div class="horizon"></div>
 
   <nav>
-    <a href="#" class="logo">XRORA</a>
+    <a href="#" class="logo">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 L11 15 L15 20 L20 12 L29 26 Z" fill="#1b4252"></path><path d="M4 12 C9 4 15 9 18 6 S25 5 28 3" fill="none" stroke="#64ffbf" stroke-width="2.4" stroke-linecap="round"></path></svg>
+      XRORA
+    </a>
     <div class="links">
-      <a href="#">Chi siamo</a>
-      <a href="#">Prodotti</a>
-      <a href="#">Portfolio</a>
+      <a href="#chi-siamo">Chi siamo</a>
+      <a href="#prodotti">Prodotti</a>
+      <a href="#portfolio">Portfolio</a>
       <a href="https://github.com/Giojo07" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <a href="#" class="btn btn-white">Inizia un progetto</a>
+    <a href="#contatti" class="btn btn-white">Inizia un progetto</a>
   </nav>
 
   <div class="text">
     <div class="text-in">
       <h1>Un nuovo orizzonte<br>per il tuo <span>software.</span></h1>
       <div class="buttons">
-        <a href="#" class="btn btn-white">Scopri i prodotti</a>
-        <a href="#" class="btn btn-line">Guarda il portfolio</a>
+        <a href="#prodotti" class="btn btn-white">Scopri i prodotti →</a>
+        <a href="#portfolio" class="btn btn-line">Guarda il portfolio</a>
       </div>
     </div>
   </div>
 </section>
+
+<section class="block" id="chi-siamo">
+  <div class="container">
+    <div class="label">Chi siamo</div>
+    <div class="two">
+      <h2>Prodotti digitali chiari, solidi e pensati per durare.</h2>
+      <div style="padding-top:20px">
+        <p>XRORA nasce per dare a imprese e professionisti un partner tecnico affidabile: qualcuno che ascolta, progetta con metodo e scrive codice che si può leggere, mantenere e far crescere.</p>
+        <p>Lavoriamo su siti, applicazioni web e interfacce, dal primo schema fino alla messa online e oltre. [Aggiungere qui sede, anno di fondazione o persone del team.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="prodotti">
+  <div class="container">
+    <div class="label">Prodotti</div>
+    <h2>Cosa realizziamo</h2>
+    <p class="intro">Ogni progetto parte da cosa deve fare, non da come deve apparire.</p>
+    <div class="grid">
+      <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64ffbf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><path d="M3 9h18"></path></svg></div><h3>Siti web</h3><p>Siti istituzionali e vetrine veloci, accessibili e facili da aggiornare.</p></div>
+      <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4de1ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg></div><h3>Applicazioni web</h3><p>Gestionali, aree riservate e strumenti su misura per il tuo lavoro.</p></div>
+      <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a98bff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><circle cx="17" cy="17" r="4"></circle></svg></div><h3>Interfacce</h3><p>Schermate e componenti coerenti, leggibili e piacevoli da usare.</p></div>
+      <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff8fd8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"></path></svg></div><h3>Manutenzione</h3><p>Aggiornamenti, sicurezza e nuove funzioni anche dopo il lancio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="portfolio">
+  <div class="container">
+    <div class="label">Portfolio</div>
+    <h2>Lavori selezionati</h2>
+    <p class="intro">[Sostituire i riquadri con i progetti veri: nome, descrizione, immagine e link.]</p>
+    <div class="works">
+      <a href="#" class="work"><div class="thumb"></div><div class="work-body"><h3>[Nome progetto]</h3><p>[Breve descrizione]</p></div></a>
+      <a href="#" class="work"><div class="thumb"></div><div class="work-body"><h3>[Nome progetto]</h3><p>[Breve descrizione]</p></div></a>
+      <a href="#" class="work"><div class="thumb"></div><div class="work-body"><h3>[Nome progetto]</h3><p>[Breve descrizione]</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contatti">
+  <div class="container">
+    <div class="contact">
+      <div>
+        <h2 style="margin:0">Hai un progetto in mente?</h2>
+        <p>Raccontacelo: ti rispondiamo con una prima idea di percorso, tempi e costi.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+        <a href="#" class="btn btn-white">Scrivici →</a>
+        <span style="color:#bccdc6;font-size:15px">[EMAIL DI CONTATTO]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 XRORA · P.IVA [NUMERO] · [CITTÀ]</span>
+    <div>
+      <a href="#chi-siamo">Chi siamo</a>
+      <a href="#prodotti">Prodotti</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="https://github.com/Giojo07" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
